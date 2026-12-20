@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>Elektros kaina dabar · Nord Pool LT</title>
+<meta name="description" content="Nord Pool elektros kainos Lietuvoje: šiandien, rytoj ir istorija nuo 2021 m. Kainos kas 15 min." />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#f4f4f4" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Elektros kaina" />
+<meta name="application-name" content="Elektros kaina" />
+<style>
+:root{
+  --bg:#f4f4f4; --surface:#fff; --ink:#212121; --muted:#5f6b66; --faint:#8a9490;
+  --line:#ebebeb; --line2:#d0d5d2;
+  --brand:#008a40; --brand-ink:#007a38; --blue:#1863dc;
+  --good:#007a38; --good-bg:#d9f0e3; --high:#c1121f; --high-bg:#fde2e2; --mid-bg:#e6eaed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.35;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.app{max-width:1100px;margin:0 auto;padding:20px 16px 36px}
+.brand-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.brand{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#todayLabel{font-size:15px;color:var(--muted);text-transform:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.pills{display:flex;gap:6px;flex-wrap:nowrap}
+.pill{border:1px solid var(--line2);color:var(--muted);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;background:transparent;white-space:nowrap}
+.pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill:not(.active):hover{border-color:var(--brand);color:var(--brand)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0;border:1px solid var(--line2);border-radius:99px;background:#fff;font-size:13px;font-weight:600}
+.icon-btn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .lbl{display:none}
+.icon-btn:hover{border-color:var(--brand)}
+.icon-btn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hist{display:none;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.hist.show{display:flex}
+.seg{display:flex;background:#fff;border:1px solid var(--line2);border-radius:99px;padding:3px}
+.seg button{padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.active{background:var(--brand);color:#fff}
+.stepper{display:flex;align-items:center;gap:6px}
+.step-btn{width:34px;height:34px;border-radius:99px;border:1px solid var(--line2);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.step-btn svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step-btn:disabled{opacity:.35;cursor:default}
+.date-trigger{position:relative;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:99px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.date-trigger svg{width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.date-trigger input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.error{display:none;background:var(--high-bg);color:var(--high);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.main-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.hero-time{font-size:15px;color:var(--muted);margin-top:6px}
+.hero-price-row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.hero-price{font-size:clamp(68px,20vw,104px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hero-unit{font-size:clamp(17px,4.5vw,22px);color:var(--muted)}
+.badge{display:inline-block;margin-top:10px;min-height:30px;padding:5px 14px;border-radius:99px;font-size:15px;font-weight:700}
+.badge:empty{display:none}
+.badge.lo{background:var(--good-bg);color:var(--good)}
+.badge.hi{background:var(--high-bg);color:var(--high)}
+.badge.mid{background:var(--mid-bg);color:var(--muted)}
+.chart-block{margin-top:22px}
+#chartWrap{width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#priceChart{display:block;width:100%;height:auto;overflow:visible}
+.chart-caption{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--faint);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:#fff;border-radius:18px;padding:14px 14px 12px;border:1px solid var(--line)}
+.stat-title{font-size:14px;color:var(--muted)}
+.stat-val{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat-val.good{color:var(--good)} .stat-val.high{color:var(--high)}
+.stat-sub{font-size:13px;color:var(--faint);margin-top:1px;min-height:17px}
+.section-head{margin-bottom:12px}
+.section-head h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.section-date{font-size:15px;color:var(--muted);margin-top:2px}
+.detail-card{background:#fff;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.detail-header{display:flex;justify-content:space-between;padding:14px 22px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.detail-list{max-height:none}
+.detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 22px 15px 24px;border-bottom:1px solid var(--line);border-left:5px solid transparent;cursor:pointer;font-size:19px}
+.detail-row:last-child{border-bottom:0}
+.detail-row:hover{background:#fafafa}
+.detail-row.is-low{border-left-color:var(--brand)}
+.detail-row.is-high{border-left-color:var(--high)}
+.detail-row.is-now{background:#eef7f1}
+.detail-row sup{font-size:.62em;vertical-align:super;line-height:0}
+.now-pill{margin-left:10px;background:var(--blue);color:#fff;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;vertical-align:middle}
+.row-price{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row-price small{font-weight:400;color:var(--muted);font-size:14px;margin-left:4px}
+.is-low .row-price{color:var(--good)} .is-high .row-price{color:var(--high)}
+.empty-msg{padding:28px 22px;color:var(--muted);font-size:15px;text-align:center}
+.site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:34px;font-size:12px;color:var(--faint)}
+.site-footer a{color:var(--blue);text-decoration:none}
+@media (min-width:900px){
+  .app{padding:28px 28px 48px}
+  .main-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+  .detail-list{max-height:720px;overflow-y:auto}
+  .icon-btn.csv{padding:0 14px}
+  .icon-btn .lbl{display:inline}
+  .right-col{position:sticky;top:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand-row"><span class="brand">Nord Pool · LT</span><span id="todayLabel"></span></div>
+
+  <div class="controls">
+    <div class="pills" role="tablist" aria-label="Skiltys">
+      <button class="pill active" id="tabToday" type="button">Šiandien</button>
+      <button class="pill" id="tabTomorrow" type="button">Rytoj</button>
+      <button class="pill" id="tabHistory" type="button">Istorija</button>
+    </div>
+    <div class="top-actions">
+      <button id="refreshBtn" type="button" class="icon-btn" title="Atnaujinti" aria-label="Atnaujinti">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+      <button id="csvBtn" type="button" class="icon-btn csv" title="Atsisiųsti CSV" aria-label="Atsisiųsti CSV">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="lbl">CSV</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hist" id="histCtl">
+    <div class="seg" role="tablist" aria-label="Laikotarpis">
+      <button type="button" data-range="day" class="active">Para</button>
+      <button type="button" data-range="week">Savaitė</button>
+      <button type="button" data-range="month">Mėnuo</button>
+      <button type="button" data-range="year">Metai</button>
+    </div>
+    <div class="stepper">
+      <button id="prevBtn" type="button" class="step-btn" aria-label="Ankstesnis"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <label class="date-trigger"><span id="periodLabel">–</span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <input id="datePicker" type="date" aria-label="Pasirinkti datą" />
+      </label>
+      <button id="nextBtn" type="button" class="step-btn" aria-label="Kitas"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <div class="main-grid">
+    <div class="left-col">
+      <div class="hero-time"><span id="heroLabel">Dabar</span> · <span id="heroTime">–</span></div>
+      <div class="hero-price-row"><span class="hero-price" id="heroPrice">–</span><span class="hero-unit">ct/kWh</span></div>
+      <div class="badge" id="heroBadge"></div>
+
+      <div class="chart-block">
+        <div id="chartWrap"><svg id="priceChart" role="img" aria-label="Kainų grafikas"></svg></div>
+        <div class="chart-caption"><span id="caption">Biržos kaina su PVM</span><span id="statusText">Įkeliama...</span></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-title">Mažiausia</div><div class="stat-val good" id="minPrice">–</div><div class="stat-sub" id="minTime"></div></div>
+        <div class="stat"><div class="stat-title">Vidutinė</div><div class="stat-val" id="avgPrice">–</div><div class="stat-sub" id="avgSub"></div></div>
+        <div class="stat"><div class="stat-title">Didžiausia</div><div class="stat-val high" id="maxPrice">–</div><div class="stat-sub" id="maxTime"></div></div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="section-head"><h2 id="detailTitle">Paros detalizacija</h2><div class="section-date" id="detailDate">–</div></div>
+      <div class="detail-card">
+        <div class="detail-header"><span>Laikas</span><span>ct/kWh</span></div>
+        <div class="detail-list" id="detailList"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>© <span id="footerYear"></span> piksis · Visos teisės saugomos</span>
+    <span>Duomenų šaltinis: <a href="https://dashboard.elering.ee/" target="_blank" rel="noopener noreferrer">Elering / Nord Pool</a></span>
+  </footer>
+</div>
+
+<script>
+const TZ = "Europe/Vilnius", VAT = 1.21, MIN_DATE = "2021-01-01";
+const $ = (id) => document.getElementById(id);
+const DATE_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+const TIME_FMT = new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+// ---------- būsena ----------
+let tab = "today";          // today | tomorrow | history
+let range = "day";          // day | week | month | year
+let anchor = null;          // istorijos data YYYY-MM-DD
+let hover = null;
+let recentRaw = new Map();  // prices.json: ts -> EUR/MWh
+const yearRaw = new Map();  // metai -> Map(ts -> EUR/MWh)
+let problems = [];
+let geo = null;
+let currentRows = [];
+let lastView = null;
+
+// ---------- pagalbinės ----------
+const comma = (n) => n.toFixed(2).replace(".", ",");
+const toCt = (eurMwh) => (eurMwh / 10) * VAT;
+const level = (v, avg) => (v <= avg * 0.85 ? "lo" : v >= avg * 1.15 ? "hi" : "mid");
+const dayKey = (s) => DATE_FMT.format(new Date(s * 1000));
+const nowSec = () => Math.floor(Date.now() / 1000);
+const todayKey = () => dayKey(nowSec());
+function parts(s) {
+  const p = TIME_FMT.formatToParts(new Date(s * 1000));
+  return { hh: p.find((x) => x.type === "hour").value, mm: p.find((x) => x.type === "minute").value };
+}
+function addDays(key, n) {
+  const [y, m, d] = key.split("-").map(Number);
+  return DATE_FMT.format(new Date(Date.UTC(y, m - 1, d + n, 12)));
+}
+function weekdayName(key) {
+  const [y, m, d] = key.split("-").map(Number);
+  const w = new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, weekday: "long" }).format(new Date(Date.UTC(y, m - 1, d, 12)));
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
+const withWeekday = (key) => `${key}, ${weekdayName(key)}`;
+function weekBounds(key) {
+  const [y, m, d] = key.split("-").map(Number);
+  const dow = (new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay() + 6) % 7; // pirmadienis = 0
+  const start = addDays(key, -dow);
+  return { start, end: addDays(start, 6) };
+}
+function monthBounds(key) {
+  const [y, m] = key.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m, 0, 12)).getUTCDate();
+  const p = (n) => String(n).padStart(2, "0");
+  return { start: `${y}-${p(m)}-01`, end: `${y}-${p(m)}-${p(last)}`, last };
+}
+const yearBounds = (key) => ({ start: `${key.slice(0, 4)}-01-01`, end: `${key.slice(0, 4)}-12-31` });
+const clampDate = (k) => (k < MIN_DATE ? MIN_DATE : k > todayKey() ? todayKey() : k);
+function intervalPlain(ts, dur) { const a = parts(ts), b = parts(ts + dur); return `${a.hh}:${a.mm} - ${b.hh}:${b.mm}`; }
+function intervalHtml(ts, dur) { const a = parts(ts), b = parts(ts + dur); return `${a.hh}<sup>${a.mm}</sup>-${b.hh}<sup>${b.mm}</sup>`; }
+const avgOf = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+
+// ---------- duomenys ----------
+async function fetchJson(url, force) {
+  const res = await fetch(force ? `${url}?t=${Date.now()}` : url, { cache: force ? "no-store" : "default" });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+async function loadRecent() {
+  try {
+    const json = await fetchJson("./prices.json", true);
+    const map = new Map();
+    for (const it of json?.data?.lt || []) {
+      if (!it || it.price === null || it.price === undefined || it.price === "") continue;
+      const ts = Number(it.timestamp), pr = Number(it.price);
+      if (Number.isFinite(ts) && Number.isFinite(pr)) map.set(ts, pr);
+    }
+    recentRaw = map;
+    return true;
+  } catch (e) { problems.push(e.message); return false; }
+}
+async function loadYear(y, force) {
+  if (yearRaw.has(y) && !force) return;
+  try {
+    const json = await fetchJson(`./data/history/${y}.json`, force);
+    const map = new Map();
+    for (const r of json?.data || []) {
+      const ts = Number(r[0]), pr = Number(r[1]);
+      if (Number.isFinite(ts) && Number.isFinite(pr)) map.set(ts, pr);
+    }
+    yearRaw.set(y, map);
+  } catch (e) { yearRaw.set(y, new Map()); problems.push(e.message); }
+}
+function neededYears() {
+  if (!anchor) return [];
+  const ys = new Set([Number(anchor.slice(0, 4))]);
+  if (range === "week") { const b = weekBounds(anchor); ys.add(Number(b.start.slice(0, 4))); ys.add(Number(b.end.slice(0, 4))); }
+  return [...ys].filter((y) => y >= 2021).sort();
+}
+async function ensureHistory(force) {
+  await Promise.all(neededYears().map((y) => loadYear(y, force)));
+}
+function historyItems() {
+  const years = neededYears();
+  const merged = new Map();
+  years.forEach((y) => yearRaw.get(y)?.forEach((p, ts) => merged.set(ts, p)));
+  recentRaw.forEach((p, ts) => { if (years.includes(Number(dayKey(ts).slice(0, 4)))) merged.set(ts, p); });
+  const out = [], tk = todayKey();
+  merged.forEach((p, ts) => { const k = dayKey(ts); if (k >= MIN_DATE && k <= tk) out.push({ ts, ct: toCt(p), key: k }); });
+  return out.sort((a, b) => a.ts - b.ts);
+}
+
+// ---------- vaizdo modelis ----------
+function dailyRows(items) {
+  let last = 900;
+  return items.map((it, i) => {
+    const next = items[i + 1];
+    if (next && next.key === it.key) last = next.ts - it.ts;
+    const dur = last;
+    return { ts: it.ts, ct: it.ct, plain: intervalPlain(it.ts, dur), html: intervalHtml(it.ts, dur), tick: parts(it.ts), short: `${parts(it.ts).hh}:${parts(it.ts).mm}`, csv: `${it.key} ${intervalPlain(it.ts, dur)}`, dur };
+  });
+}
+function computeView() {
+  const tk = todayKey();
+  if (tab === "today" || tab === "tomorrow") {
+    const key = tab === "today" ? tk : addDays(tk, 1);
+    const items = [];
+    recentRaw.forEach((p, ts) => { if (dayKey(ts) === key) items.push({ ts, ct: toCt(p), key }); });
+    items.sort((a, b) => a.ts - b.ts);
+    const rows = dailyRows(items);
+    const n = nowSec();
+    const nowIdx = tab === "today" ? rows.findIndex((r) => n >= r.ts && n < r.ts + r.dur) : -1;
+    return {
+      rows, daily: true, nowIdx, key, defaultIdx: nowIdx >= 0 ? nowIdx : null,
+      title: "Paros detalizacija", sub: withWeekday(key) + " · kas 15 min", avgSub: "para",
+      caption: "Biržos kaina su PVM · 15 min", csvName: `kaina-${key}.csv`,
+      empty: tab === "tomorrow" ? "Rytojaus „Nord Pool“ kainos dar nepaskelbtos (dažniausiai atsiranda apie 14:00)." : "Šiai parai duomenų dar nėra.",
+    };
+  }
+  // istorija
+  const items = historyItems();
+  const base = { title: "Paros detalizacija", caption: "Biržos kaina su PVM · Lietuvos laikas", empty: "Šiam laikotarpiui duomenų nėra." };
+  if (range === "day") {
+    const rows = dailyRows(items.filter((i) => i.key === anchor));
+    const hourly = rows.length && rows[0].dur >= 3600;
+    return { ...base, rows, daily: true, nowIdx: -1, defaultIdx: null, period: withWeekday(anchor),
+      sub: `${anchor} · ${hourly ? "1 val. intervalai" : "kas 15 min"}`, avgSub: "para", csvName: `kaina-${anchor}.csv`, heroAvgLabel: anchor };
+  }
+  const byKey = new Map();
+  const bucketOf = (k) => (range === "year" ? k.slice(0, 7) : k);
+  let a, b;
+  if (range === "week") ({ start: a, end: b } = weekBounds(anchor));
+  else if (range === "month") ({ start: a, end: b } = monthBounds(anchor));
+  else ({ start: a, end: b } = yearBounds(anchor));
+  items.forEach((i) => { if (i.key >= a && i.key <= b) { const bk = bucketOf(i.key); (byKey.get(bk) || byKey.set(bk, []).get(bk)).push(i.ct); } });
+  const rows = [];
+  if (range === "week") {
+    for (let i = 0; i < 7; i++) { const k = addDays(a, i), v = byKey.get(k); if (v) rows.push({ ct: avgOf(v), plain: withWeekday(k), html: withWeekday(k), axis: k.slice(5), short: k.slice(5), csv: k }); }
+  } else if (range === "month") {
+    const last = monthBounds(anchor).last, [y, m] = anchor.split("-");
+    for (let d = 1; d <= last; d++) { const k = `${y}-${m}-${String(d).padStart(2, "0")}`, v = byKey.get(k); if (v) rows.push({ ct: avgOf(v), plain: k, html: k, axis: d % 5 === 1 || d === last ? String(d).padStart(2, "0") : null, csv: k }); }
+  } else {
+    for (let m = 1; m <= 12; m++) {
+      const ym = `${anchor.slice(0, 4)}-${String(m).padStart(2, "0")}`, v = byKey.get(ym);
+      if (v) rows.push({ ct: avgOf(v), plain: ym, html: ym, axis: new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, month: "short" }).format(new Date(Date.UTC(+anchor.slice(0, 4), m - 1, 15, 12))).replace(".", ""), csv: ym });
+    }
+  }
+  const titles = { week: "Savaitės detalizacija", month: "Mėnesio detalizacija", year: "Metų detalizacija" };
+  const subs = { week: `Savaitės paros vidurkiai (${a} – ${b})`, month: `Mėnesio paros vidurkiai (${a} – ${b})`, year: `Metų mėnesių vidurkiai (${a} – ${b})` };
+  const avgSubs = { week: "savaitė", month: "mėnuo", year: "metai" };
+  return { ...base, rows, daily: false, nowIdx: -1, defaultIdx: null, title: titles[range], sub: subs[range], avgSub: avgSubs[range],
+    period: range === "week" ? `${a} – ${b}` : range === "month" ? anchor.slice(0, 7) : `${anchor.slice(0, 4)} m.`,
+    caption: "Biržos kainų vidurkiai su PVM · Lietuvos laikas", csvName: `kaina-${range}-${anchor}.csv`, heroAvgLabel: range === "week" ? `${a} – ${b}` : range === "month" ? anchor.slice(0, 7) : anchor.slice(0, 4) };
+}
+
+// ---------- grafikas (laiptuota linija) ----------
+function drawChart(v, avg, activeIdx) {
+  const rows = v.rows, svg = $("priceChart");
+  const W = Math.max(260, $("chartWrap").clientWidth || 340);
+  const H = W < 520 ? 215 : 270, L = 34, R = 10, T = 16, B = 26;
+  const pw = W - L - R, ph = H - T - B, N = rows.length, bw = pw / N;
+  const vals = rows.map((r) => r.ct);
+  const mx = Math.max(...vals, 5), mn = Math.min(...vals, 0), rg = mx - mn;
+  const st = rg > 150 ? 50 : rg > 70 ? 20 : rg > 35 ? 10 : 5;
+  const yMax = Math.ceil(mx / st) * st, yMin = Math.floor(mn / st) * st;
+  const y = (val) => T + ph * (1 - (val - yMin) / (yMax - yMin));
+  const X = (i) => L + i * bw;
+  let o = `<defs><linearGradient id="gLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#008a40" stop-opacity=".32"/><stop offset="1" stop-color="#008a40" stop-opacity=".05"/></linearGradient>` +
+          `<linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e03131" stop-opacity=".32"/><stop offset="1" stop-color="#e03131" stop-opacity=".05"/></linearGradient></defs>`;
+  for (let g = yMin; g <= yMax + 1e-9; g += st) {
+    o += `<line x1="${L}" x2="${W - R}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}" stroke="#e1e4e2" stroke-width="1"/>` +
+         `<text x="${L - 7}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#8a9490">${g}</text>`;
+  }
+  // spalvotos juostos
+  let i = 0;
+  while (i < N) {
+    const lv = level(rows[i].ct, avg);
+    let j = i; while (j + 1 < N && level(rows[j + 1].ct, avg) === lv) j++;
+    if (lv !== "mid") o += `<rect x="${X(i).toFixed(1)}" y="${T}" width="${((j - i + 1) * bw).toFixed(1)}" height="${ph}" fill="url(#${lv === "lo" ? "gLo" : "gHi"})"/>`;
+    i = j + 1;
+  }
+  // laiptuota linija
+  let d = `M${L} ${y(rows[0].ct).toFixed(1)}`;
+  for (let k = 0; k < N; k++) { d += ` H${X(k + 1).toFixed(1)}`; if (k + 1 < N) d += ` V${y(rows[k + 1].ct).toFixed(1)}`; }
+  o += `<path d="${d}" fill="none" stroke="#212121" stroke-width="2" stroke-linejoin="miter"/>`;
+  // ašies žymės
+  const tick = (idx, txt, anchorPos) => { o += `<text x="${(L + idx * bw).toFixed(1)}" y="${H - 6}" text-anchor="${anchorPos || "middle"}" font-size="12" fill="#8a9490">${txt}</text>`; };
+  if (v.daily) {
+    rows.forEach((r, k) => { if (r.tick.mm === "00" && Number(r.tick.hh) % 6 === 0) tick(k, r.tick.hh, k === 0 ? "start" : "middle"); });
+    tick(N, "24", "end");
+  } else rows.forEach((r, k) => { if (r.axis) tick(k + 0.5, r.axis); });
+  // žymeklis
+  if (activeIdx !== null && rows[activeIdx]) {
+    const cx = L + (activeIdx + 0.5) * bw, cy = y(rows[activeIdx].ct);
+    o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="5" y2="${T + ph}" stroke="#1863dc" stroke-width="2" stroke-dasharray="3 4"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="5" r="3.5" fill="#1863dc"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#fff" stroke="#1863dc" stroke-width="3"/>`;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = o;
+  geo = { W, L, bw, N };
+}
+
+// ---------- piešimas ----------
+function render() {
+  const tk = todayKey();
+  ["today", "tomorrow", "history"].forEach((t) => $("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", tab === t));
+  $("histCtl").classList.toggle("show", tab === "history");
+  $("todayLabel").textContent = new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, month: "long", day: "numeric", weekday: "long" }).format(new Date());
+
+  if (tab === "history") {
+    document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("active", b.dataset.range === range));
+    const dp = $("datePicker"); dp.min = MIN_DATE; dp.max = tk; dp.value = anchor;
+  }
+  const v = computeView();
+  lastView = v; currentRows = v.rows;
+  if (tab === "history") {
+    $("periodLabel").textContent = v.period;
+    const lo = range === "year" ? anchor.slice(0, 4) <= "2021" : range === "month" ? anchor.slice(0, 7) <= MIN_DATE.slice(0, 7) : range === "week" ? weekBounds(anchor).start <= MIN_DATE : anchor <= MIN_DATE;
+    const hi = range === "year" ? anchor.slice(0, 4) >= tk.slice(0, 4) : range === "month" ? anchor.slice(0, 7) >= tk.slice(0, 7) : range === "week" ? weekBounds(anchor).end >= tk : anchor >= tk;
+    $("prevBtn").disabled = lo; $("nextBtn").disabled = hi;
+  }
+  $("detailTitle").textContent = v.title;
+  $("detailDate").textContent = v.sub;
+  $("caption").textContent = v.caption;
+
+  const rows = v.rows, list = $("detailList"), dash = "–";
+  if (!rows.length) {
+    ["heroTime", "heroPrice", "minPrice", "avgPrice", "maxPrice"].forEach((id) => ($(id).textContent = dash));
+    ["minTime", "maxTime", "avgSub"].forEach((id) => ($(id).textContent = ""));
+    $("heroBadge").textContent = ""; $("priceChart").innerHTML = ""; geo = null;
+    list.innerHTML = `<div class="empty-msg">${v.empty}</div>`;
+    return;
+  }
+  const avg = avgOf(rows.map((r) => r.ct));
+  const minR = rows.reduce((m, r) => (r.ct < m.ct ? r : m), rows[0]);
+  const maxR = rows.reduce((m, r) => (r.ct > m.ct ? r : m), rows[0]);
+  const activeIdx = hover !== null && rows[hover] ? hover : v.defaultIdx;
+  const badge = $("heroBadge");
+  if (activeIdx !== null) {
+    const a = rows[activeIdx], lv = level(a.ct, avg);
+    $("heroLabel").textContent = activeIdx === v.nowIdx ? "Dabar" : "Pasirinkta";
+    $("heroTime").textContent = a.plain;
+    $("heroPrice").textContent = comma(a.ct);
+    badge.className = `badge ${lv}`;
+    badge.textContent = lv === "lo" ? "● Pigus laikas" : lv === "hi" ? "● Brangus laikas" : "● Vidutinė kaina";
+  } else {
+    $("heroLabel").textContent = tab === "history" ? "Vidurkis" : "Para";
+    $("heroTime").textContent = tab === "history" ? v.heroAvgLabel : v.key;
+    $("heroPrice").textContent = comma(avg);
+    badge.className = "badge"; badge.textContent = "";
+  }
+  $("minPrice").textContent = comma(minR.ct); $("minTime").textContent = minR.short || minR.plain;
+  $("maxPrice").textContent = comma(maxR.ct); $("maxTime").textContent = maxR.short || maxR.plain;
+  $("avgPrice").textContent = comma(avg); $("avgSub").textContent = v.avgSub;
+  drawChart(v, avg, activeIdx);
+
+  list.innerHTML = rows.map((r, i) => {
+    const lv = level(r.ct, avg);
+    return `<div class="detail-row${lv === "lo" ? " is-low" : lv === "hi" ? " is-high" : ""}${i === v.nowIdx ? " is-now" : ""}" data-i="${i}"><span>${r.html}${i === v.nowIdx ? '<span class="now-pill">DABAR</span>' : ""}</span><span class="row-price">${comma(r.ct)}<small>ct/kWh</small></span></div>`;
+  }).join("");
+}
+
+// ---------- veiksmai ----------
+function downloadCsv() {
+  if (!currentRows.length) return;
+  const sep = ";";
+  const head = lastView.daily ? `"Data, Laikas"${sep}"Kaina (ct/kWh su PVM)"` : `"Periodas"${sep}"Vidutinė kaina (ct/kWh su PVM)"`;
+  const csv = "\uFEFF" + [head, ...currentRows.map((r) => `"${r.csv}"${sep}${comma(r.ct)}`)].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = lastView.csvName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function setStatus(t) { $("statusText").textContent = t; }
+function showErrors(hasData) {
+  const box = $("errorBox");
+  if (problems.length && !hasData) { box.style.display = "block"; box.innerHTML = `<strong>Nepavyko užkrauti kainų:</strong> ${[...new Set(problems)].join("; ")}`; setStatus("Klaida"); }
+  else { box.style.display = "none"; const n = parts(nowSec()); setStatus(`Atnaujinta ${n.hh}:${n.mm}`); }
+}
+async function refresh(force) {
+  problems = [];
+  setStatus("Atnaujinama...");
+  $("refreshBtn").classList.add("spin");
+  if (force || !recentRaw.size) await loadRecent();
+  if (tab === "history") await ensureHistory(force);
+  $("refreshBtn").classList.remove("spin");
+  hover = null;
+  render();
+  showErrors(currentRows.length > 0 || recentRaw.size > 0);
+}
+async function goTab(t) {
+  tab = t; hover = null;
+  if (t === "history") { if (!anchor) anchor = todayKey(); anchor = clampDate(anchor); render(); await ensureHistory(false); render(); showErrors(true); }
+  else render();
+}
+async function setAnchor(k) { anchor = clampDate(k); hover = null; render(); await ensureHistory(false); render(); }
+function shift(dir) {
+  let k = anchor;
+  if (range === "day") k = addDays(k, dir);
+  else if (range === "week") k = addDays(k, 7 * dir);
+  else if (range === "month") { const [y, m] = k.split("-").map(Number); const dt = new Date(Date.UTC(y, m - 1 + dir, 1, 12)); k = DATE_FMT.format(dt); }
+  else k = `${Number(k.slice(0, 4)) + dir}-01-01`;
+  setAnchor(k);
+}
+
+$("tabToday").onclick = () => goTab("today");
+$("tabTomorrow").onclick = () => goTab("tomorrow");
+$("tabHistory").onclick = () => goTab("history");
+$("refreshBtn").onclick = () => refresh(true);
+$("csvBtn").onclick = downloadCsv;
+$("prevBtn").onclick = () => shift(-1);
+$("nextBtn").onclick = () => shift(1);
+$("datePicker").onchange = (e) => { if (e.target.value) setAnchor(e.target.value); };
+document.querySelectorAll(".seg button").forEach((b) => (b.onclick = async () => {
+  range = b.dataset.range;
+  if (range === "month" || range === "year") anchor = anchor; // lieka ta pati data
+  hover = null; render(); await ensureHistory(false); render();
+}));
+$("detailList").addEventListener("click", (e) => {
+  const row = e.target.closest(".detail-row"); if (!row) return;
+  hover = Number(row.dataset.i); render();
+  if (window.innerWidth < 900) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+const wrap = $("chartWrap");
+function pointer(clientX) {
+  if (!geo || !currentRows.length) return;
+  const rect = $("priceChart").getBoundingClientRect();
+  const x = ((clientX - rect.left) / rect.width) * geo.W;
+  const i = Math.max(0, Math.min(geo.N - 1, Math.floor((x - geo.L) / geo.bw)));
+  if (i !== hover) { hover = i; render(); }
+}
+wrap.addEventListener("mousemove", (e) => pointer(e.clientX));
+wrap.addEventListener("touchstart", (e) => { if (e.touches[0]) pointer(e.touches[0].clientX); }, { passive: true });
+wrap.addEventListener("touchmove", (e) => { if (e.touches[0]) pointer(e.touches[0].clientX); }, { passive: true });
+wrap.addEventListener("mouseleave", () => { if (hover !== null) { hover = null; render(); } });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => currentRows.length && render(), 120); });
+
+$("footerYear").textContent = new Date().getFullYear();
+refresh(true);
+setInterval(() => { if (!document.hidden && hover === null) render(); }, 60000);
+setInterval(async () => { if (!document.hidden) { problems = []; await loadRecent(); if (hover === null) render(); showErrors(true); } }, 10 * 60000);
+</script>
+</body>
+</html>
