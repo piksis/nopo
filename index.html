@@ -89,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .detail-list{max-height:none}
 .detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px 12px 24px;border-bottom:1px solid var(--line);border-left:5px solid transparent;cursor:pointer;font-size:17px}
 .detail-row:last-child{border-bottom:0}
+.detail-row{height:var(--rowh,auto);scroll-snap-align:start}
 .detail-row:hover{background:#fafafa}
 .detail-row.is-low{border-left-color:var(--brand)}
 .detail-row.is-high{border-left-color:var(--high)}
@@ -104,7 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @media (min-width:900px){
   .app{padding:28px 28px 48px}
   .main-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:stretch}
-  .detail-list{overflow-y:auto}
+  .detail-list{overflow-y:auto;scroll-snap-type:y proximity}
   .icon-btn.csv{padding:0 14px}
   .icon-btn .lbl{display:inline}
   .right-col{position:relative}
@@ -405,7 +406,8 @@ function drawChart(v, avg, activeIdx) {
 }
 
 // ---------- piešimas ----------
-function render() {
+function render() { renderInner(); fitRows(); }
+function renderInner() {
   const tk = todayKey();
   ["today", "tomorrow", "history"].forEach((t) => $("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", tab === t));
   $("histCtl").classList.toggle("show", tab === "history");
@@ -462,6 +464,18 @@ function render() {
     const lv = level(r.ct, avg);
     return `<div class="detail-row${lv === "lo" ? " is-low" : lv === "hi" ? " is-high" : ""}${i === v.nowIdx ? " is-now" : ""}" data-i="${i}"><span>${r.html}${i === v.nowIdx ? '<span class="now-pill">DABAR</span>' : ""}</span><span class="row-price">${comma(r.ct)}<small>ct/kWh</small></span></div>`;
   }).join("");
+}
+
+// kompiuteryje sąrašo eilutės išdėstomos taip, kad paskutinė matoma eilutė tilptų pilnai
+function fitRows() {
+  const list = $("detailList");
+  list.style.removeProperty("--rowh");
+  if (window.innerWidth < 900) return;
+  const first = list.querySelector(".detail-row");
+  if (!first) return;
+  const base = first.offsetHeight, h = list.clientHeight;
+  const n = Math.floor(h / base);
+  if (n >= 1 && h > 0) list.style.setProperty("--rowh", (h / n).toFixed(2) + "px");
 }
 
 // ---------- veiksmai ----------
