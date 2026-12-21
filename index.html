@@ -20,7 +20,7 @@
 :root{
   --bg:#f4f4f4; --surface:#fff; --ink:#212121; --muted:#5f6b66; --faint:#8a9490;
   --line:#ebebeb; --line2:#d0d5d2;
-  --brand:#008a40; --brand-ink:#007a38; --blue:#1863dc;
+  --brand:#008a40; --brand-ink:#007a38; --blue:#6b7280;
   --good:#007a38; --good-bg:#d9f0e3; --high:#c1121f; --high-bg:#fde2e2; --mid-bg:#e6eaed;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,7 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .date-trigger svg{width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .date-trigger input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .error{display:none;background:var(--high-bg);color:var(--high);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
-.main-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.left-col,.right-col{min-width:0}
 .hero-time{font-size:15px;color:var(--muted);margin-top:6px}
 .hero-price-row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
 .hero-price{font-size:clamp(48px,14vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
@@ -69,22 +70,24 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .chart-block{margin-top:22px}
 #chartWrap{width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #priceChart{display:block;width:100%;height:auto;overflow:visible}
+.y-unit{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .chart-caption{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--faint);margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.stat{background:#fff;border-radius:18px;padding:14px 14px 12px;border:1px solid var(--line)}
-.stat-title{font-size:14px;color:var(--muted)}
-.stat-val{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat{min-width:0;background:#fff;border-radius:14px;padding:8px 11px 7px;line-height:1.2;border:1px solid var(--line)}
+.stat-title{font-size:13px;color:var(--muted)}
+.stat-val{font-size:clamp(18px,5.2vw,22px);font-weight:700;letter-spacing:-.01em;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-val small{font-size:11px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
 .stat-val.good{color:var(--good)} .stat-val.high{color:var(--high)}
-.stat-sub{font-size:13px;color:var(--faint);margin-top:1px;min-height:17px}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:4px;min-height:15px;white-space:nowrap}
 .section-head{margin-bottom:12px}
-.section-head h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.section-date{font-size:15px;color:var(--muted);margin-top:2px}
-.detail-card{background:#fff;border-radius:20px;border:1px solid var(--line);overflow:hidden}
-.detail-header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:16px;font-weight:600;color:#6b7689;border-bottom:1px solid var(--line)}
+.section-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.section-date{font-size:13px;color:var(--muted);margin-top:2px}
+.detail-card{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.detail-header{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;font-size:14px;font-weight:600;color:#6b7689;border-bottom:1px solid var(--line)}
 .detail-header span{display:inline-flex;align-items:center;gap:7px}
-.detail-header svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.detail-header svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .detail-list{max-height:none}
-.detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px 12px 24px;border-bottom:1px solid var(--line);border-left:5px solid transparent;cursor:pointer;font-size:17px}
+.detail-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px 8px 18px;border-bottom:1px solid var(--line);border-left:4px solid transparent;cursor:pointer;font-size:15px}
 .detail-row:last-child{border-bottom:0}
 .detail-row{height:var(--rowh,auto);scroll-snap-align:start}
 .detail-row:hover{background:#fafafa}
@@ -92,16 +95,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .detail-row.is-high{border-left-color:var(--high)}
 .detail-row.is-now{background:#eef7f1}
 .detail-row sup{font-size:.62em;vertical-align:super;line-height:0}
-.now-pill{margin-left:10px;background:var(--blue);color:#fff;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;vertical-align:middle}
+.now-pill{margin-left:8px;background:#6b7280;color:#fff;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;vertical-align:middle}
 .row-price{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row-price small{font-weight:400;color:var(--muted);font-size:14px;margin-left:4px}
+.row-price small{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
 .is-low .row-price{color:var(--good)} .is-high .row-price{color:var(--high)}
 .empty-msg{padding:28px 22px;color:var(--muted);font-size:15px;text-align:center}
 .site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:34px;font-size:12px;color:var(--faint)}
-.site-footer a{color:var(--blue);text-decoration:none}
+.site-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:380px){.stat{padding:8px 8px 7px}.stat-val{font-size:16px}.stat-val small{font-size:9.5px;margin-left:2px}.stat-sub{font-size:10.5px}.stats{gap:7px}}
 @media (min-width:900px){
   .app{padding:28px 28px 48px}
-  .main-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:stretch}
+  .main-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:32px;align-items:stretch}
   .detail-list{overflow-y:auto;scroll-snap-type:y proximity}
   .icon-btn.csv{padding:0 14px}
   .icon-btn .lbl{display:inline}
@@ -158,6 +162,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
       <div class="badge" id="heroBadge"></div>
 
       <div class="chart-block">
+        <div class="y-unit">ct/kWh</div>
         <div id="chartWrap"><svg id="priceChart" role="img" aria-label="Kainų grafikas"></svg></div>
         <div class="chart-caption"><span id="caption">Biržos kaina su PVM</span><span id="statusText">Įkeliama...</span></div>
       </div>
@@ -313,19 +318,19 @@ function computeView() {
     const nowIdx = tab === "today" ? rows.findIndex((r) => n >= r.ts && n < r.ts + r.dur) : -1;
     return {
       rows, daily: true, nowIdx, key, defaultIdx: nowIdx >= 0 ? nowIdx : null,
-      title: "Paros detalizacija", sub: withWeekday(key) + " · kas 15 min", avgSub: "para",
-      caption: "Biržos kaina su PVM · 15 min", csvName: `kaina-${key}.csv`,
+      title: "Paros detalizacija", sub: withWeekday(key) + " · kas 15 min", avgSub: "paros",
+      caption: "„Nord Pool“ biržos kaina + PVM Lietuvos laiku · 15 min", csvName: `kaina-${key}.csv`,
       empty: tab === "tomorrow" ? "Rytojaus „Nord Pool“ kainos dar nepaskelbtos (dažniausiai atsiranda apie 14:00)." : "Šiai parai duomenų dar nėra.",
     };
   }
   // istorija
   const items = historyItems();
-  const base = { title: "Paros detalizacija", caption: "Biržos kaina su PVM · Lietuvos laikas", empty: "Šiam laikotarpiui duomenų nėra." };
+  const base = { title: "Paros detalizacija", caption: "„Nord Pool“ biržos kaina + PVM Lietuvos laiku", empty: "Šiam laikotarpiui duomenų nėra." };
   if (range === "day") {
     const rows = dailyRows(items.filter((i) => i.key === anchor));
     const hourly = rows.length && rows[0].dur >= 3600;
     return { ...base, rows, daily: true, nowIdx: -1, defaultIdx: null, period: withWeekday(anchor),
-      sub: `${anchor} · ${hourly ? "1 val. intervalai" : "kas 15 min"}`, avgSub: "para", csvName: `kaina-${anchor}.csv`, heroAvgLabel: anchor };
+      sub: `${anchor} · ${hourly ? "1 val. intervalai" : "kas 15 min"}`, avgSub: "paros", caption: `„Nord Pool“ biržos kaina + PVM Lietuvos laiku · ${hourly ? "1 val." : "15 min"}`, csvName: `kaina-${anchor}.csv`, heroAvgLabel: anchor };
   }
   const byKey = new Map();
   const bucketOf = (k) => (range === "year" ? k.slice(0, 7) : k);
@@ -348,10 +353,10 @@ function computeView() {
   }
   const titles = { week: "Savaitės detalizacija", month: "Mėnesio detalizacija", year: "Metų detalizacija" };
   const subs = { week: `Savaitės paros vidurkiai (${a} – ${b})`, month: `Mėnesio paros vidurkiai (${a} – ${b})`, year: `Metų mėnesių vidurkiai (${a} – ${b})` };
-  const avgSubs = { week: "savaitė", month: "mėnuo", year: "metai" };
+  const avgSubs = { week: "savaitės", month: "mėnesio", year: "metų" };
   return { ...base, rows, daily: false, nowIdx: -1, defaultIdx: null, title: titles[range], sub: subs[range], avgSub: avgSubs[range],
     period: range === "week" ? `${a} – ${b}` : range === "month" ? anchor.slice(0, 7) : `${anchor.slice(0, 4)} m.`,
-    caption: "Biržos kainų vidurkiai su PVM · Lietuvos laikas", csvName: `kaina-${range}-${anchor}.csv`, heroAvgLabel: range === "week" ? `${a} – ${b}` : range === "month" ? anchor.slice(0, 7) : anchor.slice(0, 4) };
+    caption: "„Nord Pool“ biržos kainų vidurkiai + PVM Lietuvos laiku", csvName: `kaina-${range}-${anchor}.csv`, heroAvgLabel: range === "week" ? `${a} – ${b}` : range === "month" ? anchor.slice(0, 7) : anchor.slice(0, 4) };
 }
 
 // ---------- grafikas (laiptuota linija) ----------
@@ -387,15 +392,14 @@ function drawChart(v, avg, activeIdx) {
   // ašies žymės
   const tick = (idx, txt, anchorPos) => { o += `<text x="${(L + idx * bw).toFixed(1)}" y="${H - 6}" text-anchor="${anchorPos || "middle"}" font-size="12" fill="#8a9490">${txt}</text>`; };
   if (v.daily) {
-    rows.forEach((r, k) => { if (r.tick.mm === "00" && Number(r.tick.hh) % 6 === 0) tick(k, r.tick.hh, k === 0 ? "start" : "middle"); });
-    tick(N, "24", "end");
+    rows.forEach((r, k) => { if (r.tick.mm === "00" && Number(r.tick.hh) % 2 === 0) tick(k, r.tick.hh, k === 0 ? "start" : "middle"); });
   } else rows.forEach((r, k) => { if (r.axis) tick(k + 0.5, r.axis); });
   // žymeklis
   if (activeIdx !== null && rows[activeIdx]) {
     const cx = L + (activeIdx + 0.5) * bw, cy = y(rows[activeIdx].ct);
-    o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="5" y2="${T + ph}" stroke="#1863dc" stroke-width="2" stroke-dasharray="3 4"/>` +
-         `<circle cx="${cx.toFixed(1)}" cy="5" r="3.5" fill="#1863dc"/>` +
-         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#fff" stroke="#1863dc" stroke-width="3"/>`;
+    o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="5" y2="${T + ph}" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 4"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="5" r="3.5" fill="#6b7280"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#fff" stroke="#6b7280" stroke-width="3"/>`;
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = o;
@@ -452,9 +456,10 @@ function renderInner() {
     $("heroPrice").textContent = comma(avg);
     badge.className = "badge"; badge.textContent = "";
   }
-  $("minPrice").textContent = comma(minR.ct); $("minTime").textContent = minR.short || minR.plain;
-  $("maxPrice").textContent = comma(maxR.ct); $("maxTime").textContent = maxR.short || maxR.plain;
-  $("avgPrice").textContent = comma(avg); $("avgSub").textContent = v.avgSub;
+  const stTxt = (r) => (v.daily ? r.plain : r.short || r.plain);
+  $("minPrice").innerHTML = `${comma(minR.ct)}<small>ct/kWh</small>`; $("minTime").textContent = stTxt(minR);
+  $("maxPrice").innerHTML = `${comma(maxR.ct)}<small>ct/kWh</small>`; $("maxTime").textContent = stTxt(maxR);
+  $("avgPrice").innerHTML = `${comma(avg)}<small>ct/kWh</small>`; $("avgSub").textContent = v.avgSub;
   drawChart(v, avg, activeIdx);
 
   list.innerHTML = rows.map((r, i) => {
