@@ -405,7 +405,9 @@ function drawChart(v, avg, activeIdx) {
   // žymeklis
   if (activeIdx !== null && rows[activeIdx]) {
     const cx = L + (activeIdx + 0.5) * bw, cy = y(rows[activeIdx].ct);
-    o += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="#25302b" fill-opacity=".22"/>` +
+    o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="5" y2="${T + ph}" stroke="#25302b" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="5" r="3" fill="#25302b"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="#25302b" fill-opacity=".22"/>` +
          `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#fff" stroke="#25302b" stroke-width="2.2"/>`;
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
