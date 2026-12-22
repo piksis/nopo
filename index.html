@@ -371,7 +371,7 @@ function computeView() {
 function drawChart(v, avg, activeIdx) {
   const rows = v.rows, svg = $("priceChart");
   const W = Math.max(260, $("chartWrap").clientWidth || 340);
-  const small = W < 520, H = small ? 260 : 270, L = small ? 30 : 34, R = small ? 6 : 10, T = 16, B = 26;
+  const small = W < 520, H = small ? 235 : 270, L = small ? 30 : 34, R = small ? 6 : 10, T = 16, B = 26;
   const pw = W - L - R, ph = H - T - B, N = rows.length, bw = pw / N;
   const vals = rows.map((r) => r.ct);
   const mx = Math.max(...vals, 5), mn = Math.min(...vals, 0), rg = mx - mn;
@@ -379,11 +379,11 @@ function drawChart(v, avg, activeIdx) {
   const yMax = Math.ceil(mx / st) * st, yMin = Math.floor(mn / st) * st;
   const y = (val) => T + ph * (1 - (val - yMin) / (yMax - yMin));
   const X = (i) => L + i * bw;
-  let o = `<defs><linearGradient id="gLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#008a40" stop-opacity=".02"/><stop offset="1" stop-color="#008a40" stop-opacity=".24"/></linearGradient>` +
-          `<linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e03131" stop-opacity=".17"/><stop offset="1" stop-color="#e03131" stop-opacity=".01"/></linearGradient></defs>`;
+  let o = `<defs><linearGradient id="gLo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00a651" stop-opacity=".0"/><stop offset="1" stop-color="#00a651" stop-opacity=".34"/></linearGradient>` +
+          `<linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8505b" stop-opacity=".22"/><stop offset="1" stop-color="#e8505b" stop-opacity=".0"/></linearGradient></defs>`;
   for (let g = yMin; g <= yMax + 1e-9; g += st) {
-    o += `<line x1="${L}" x2="${W - R}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}" stroke="#e6e9e7" stroke-width="1"/>` +
-         `<text x="${L - 7}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end" font-size="${small ? 11 : 12}" fill="#8a9490">${g}</text>`;
+    o += `<line x1="${L}" x2="${W - R}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}" stroke="#eceeed" stroke-width="1"/>` +
+         `<text x="${L - 7}" y="${(y(g) + 4).toFixed(1)}" text-anchor="end" font-size="${small ? 11 : 12}" fill="#4f5a55">${g}</text>`;
   }
   // spalvotos juostos
   let i = 0;
@@ -398,7 +398,7 @@ function drawChart(v, avg, activeIdx) {
   for (let k = 0; k < N; k++) { d += ` H${X(k + 1).toFixed(1)}`; if (k + 1 < N) d += ` V${y(rows[k + 1].ct).toFixed(1)}`; }
   o += `<path d="${d}" fill="none" stroke="#25302b" stroke-width="${small ? 1.2 : 1.1}" stroke-linejoin="round"/>`;
   // ašies žymės
-  const tick = (idx, txt, anchorPos) => { o += `<text x="${(L + idx * bw).toFixed(1)}" y="${H - 6}" text-anchor="${anchorPos || "middle"}" font-size="${small ? 11 : 12}" fill="#8a9490">${txt}</text>`; };
+  const tick = (idx, txt, anchorPos) => { o += `<text x="${(L + idx * bw).toFixed(1)}" y="${H - 6}" text-anchor="${anchorPos || "middle"}" font-size="${small ? 11 : 12}" fill="#4f5a55">${txt}</text>`; };
   if (v.daily) {
     rows.forEach((r, k) => { if (r.tick.mm === "00" && Number(r.tick.hh) % 2 === 0) tick(k, r.tick.hh, k === 0 ? "start" : "middle"); });
   } else rows.forEach((r, k) => { if (r.axis) tick(k + 0.5, r.axis); });
@@ -407,7 +407,7 @@ function drawChart(v, avg, activeIdx) {
     const cx = L + (activeIdx + 0.5) * bw, cy = y(rows[activeIdx].ct);
     o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="5" y2="${T + ph}" stroke="#25302b" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>` +
          `<circle cx="${cx.toFixed(1)}" cy="5" r="3" fill="#25302b"/>` +
-         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="#25302b" fill-opacity=".22"/>` +
+         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="#25302b" fill-opacity=".18"/>` +
          `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#fff" stroke="#25302b" stroke-width="2.2"/>`;
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
