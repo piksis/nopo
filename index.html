@@ -94,6 +94,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .detail-row.is-low{border-left-color:var(--brand)}
 .detail-row.is-high{border-left-color:var(--high)}
 .detail-row.is-now{background:#eef7f1}
+.more-btn{display:none;width:100%;margin-top:10px;padding:11px 14px;border:1px solid var(--line2);border-radius:99px;background:#fff;font-size:14px;font-weight:600;color:var(--ink)}
+.more-btn:hover{border-color:var(--brand);color:var(--brand)}
+.more-btn svg{width:15px;height:15px;vertical-align:-2px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.more-btn.open svg{transform:rotate(180deg)}
 .detail-row sup{font-size:.62em;vertical-align:super;line-height:0}
 .now-pill{margin-left:8px;background:#6b7280;color:#fff;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;vertical-align:middle}
 .row-price{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -103,6 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:34px;font-size:12px;color:var(--faint)}
 .site-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:380px){.stat{padding:8px 8px 7px}.stat-val{font-size:16px}.stat-val small{font-size:9.5px;margin-left:2px}.stat-sub{font-size:10.5px}.stats{gap:7px}}
+@media (max-width:899px){.more-btn.show{display:block}}
 @media (min-width:900px){
   .app{padding:28px 28px 48px}
   .main-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:32px;align-items:stretch}
@@ -180,6 +185,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
         <div class="detail-header"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Laikas</span><span><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>Kaina</span></div>
         <div class="detail-list" id="detailList"></div>
       </div>
+      <button id="moreBtn" class="more-btn" type="button"></button>
     </div></div>
   </div>
 
@@ -200,6 +206,7 @@ let tab = "today";          // today | tomorrow | history
 let range = "day";          // day | week | month | year
 let anchor = null;          // istorijos data YYYY-MM-DD
 let hover = null;
+let expanded = false; // telefone / planšetėje: sąrašas sutrauktas iki 5 eilučių
 let recentRaw = new Map();  // prices.json: ts -> EUR/MWh
 const yearRaw = new Map();  // metai -> Map(ts -> EUR/MWh)
 let problems = [];
@@ -436,6 +443,7 @@ function renderInner() {
     ["minTime", "maxTime", "avgSub"].forEach((id) => ($(id).textContent = ""));
     $("heroBadge").textContent = ""; $("priceChart").innerHTML = ""; geo = null;
     list.innerHTML = `<div class="empty-msg">${v.empty}</div>`;
+    $("moreBtn").classList.remove("show");
     return;
   }
   const avg = avgOf(rows.map((r) => r.ct));
@@ -451,10 +459,10 @@ function renderInner() {
     badge.className = `badge ${lv}`;
     badge.textContent = lv === "lo" ? "● Pigus laikas" : lv === "hi" ? "● Brangus laikas" : "● Vidutinė kaina";
   } else {
-    $("heroLabel").textContent = tab === "history" ? "Vidurkis" : "Para";
+    $("heroLabel").textContent = "Vidurkis";
     $("heroTime").textContent = tab === "history" ? v.heroAvgLabel : v.key;
     $("heroPrice").textContent = comma(avg);
-    badge.className = "badge"; badge.textContent = "";
+    badge.className = "badge mid"; badge.textContent = "● Vidutinė kaina";
   }
   const stTxt = (r) => (v.daily ? r.plain : r.short || r.plain);
   $("minPrice").innerHTML = `${comma(minR.ct)}<small>ct/kWh</small>`; $("minTime").textContent = stTxt(minR);
@@ -462,7 +470,15 @@ function renderInner() {
   $("avgPrice").innerHTML = `${comma(avg)}<small>ct/kWh</small>`; $("avgSub").textContent = v.avgSub;
   drawChart(v, avg, activeIdx);
 
+  const compact = window.innerWidth < 900 && !expanded && rows.length > 5;
+  let from = 0, to = rows.length;
+  if (compact) { from = v.nowIdx >= 0 ? Math.min(v.nowIdx, rows.length - 5) : 0; to = from + 5; }
+  const more = $("moreBtn");
+  more.classList.toggle("show", rows.length > 5);
+  more.classList.toggle("open", expanded);
+  more.innerHTML = (expanded ? "Sutraukti" : `Rodyti visus (${rows.length})`) + '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
   list.innerHTML = rows.map((r, i) => {
+    if (i < from || i >= to) return "";
     const lv = level(r.ct, avg);
     return `<div class="detail-row${lv === "lo" ? " is-low" : lv === "hi" ? " is-high" : ""}${i === v.nowIdx ? " is-now" : ""}" data-i="${i}"><span>${r.html}${i === v.nowIdx ? '<span class="now-pill">DABAR</span>' : ""}</span><span class="row-price">${comma(r.ct)}<small>ct/kWh</small></span></div>`;
   }).join("");
@@ -537,6 +553,10 @@ document.querySelectorAll(".seg button").forEach((b) => (b.onclick = async () =>
   if (range === "month" || range === "year") anchor = anchor; // lieka ta pati data
   hover = null; render(); await ensureHistory(false); render();
 }));
+$("moreBtn").addEventListener("click", () => {
+  expanded = !expanded; render();
+  if (!expanded) $("detailTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 $("detailList").addEventListener("click", (e) => {
   const row = e.target.closest(".detail-row"); if (!row) return;
   hover = Number(row.dataset.i); render();
