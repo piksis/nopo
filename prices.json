@@ -1,391 +1,7 @@
 {
-  "updated_at": "2026-12-26T17:54:13.367563+00:00",
+  "updated_at": "2026-12-27T18:19:13.213571+00:00",
   "data": {
     "lt": [
-      {
-        "timestamp": 1798149600,
-        "price": 134.4
-      },
-      {
-        "timestamp": 1798150500,
-        "price": 132.76
-      },
-      {
-        "timestamp": 1798151400,
-        "price": 131.23
-      },
-      {
-        "timestamp": 1798152300,
-        "price": 123.14
-      },
-      {
-        "timestamp": 1798153200,
-        "price": 134.69
-      },
-      {
-        "timestamp": 1798154100,
-        "price": 128.24
-      },
-      {
-        "timestamp": 1798155000,
-        "price": 117.57
-      },
-      {
-        "timestamp": 1798155900,
-        "price": 107.78
-      },
-      {
-        "timestamp": 1798156800,
-        "price": 125.9
-      },
-      {
-        "timestamp": 1798157700,
-        "price": 119.18
-      },
-      {
-        "timestamp": 1798158600,
-        "price": 114.33
-      },
-      {
-        "timestamp": 1798159500,
-        "price": 106.07
-      },
-      {
-        "timestamp": 1798160400,
-        "price": 116.0
-      },
-      {
-        "timestamp": 1798161300,
-        "price": 108.68
-      },
-      {
-        "timestamp": 1798162200,
-        "price": 107.97
-      },
-      {
-        "timestamp": 1798163100,
-        "price": 106.71
-      },
-      {
-        "timestamp": 1798164000,
-        "price": 111.62
-      },
-      {
-        "timestamp": 1798164900,
-        "price": 106.76
-      },
-      {
-        "timestamp": 1798165800,
-        "price": 103.01
-      },
-      {
-        "timestamp": 1798166700,
-        "price": 100.31
-      },
-      {
-        "timestamp": 1798167600,
-        "price": 103.3
-      },
-      {
-        "timestamp": 1798168500,
-        "price": 101.73
-      },
-      {
-        "timestamp": 1798169400,
-        "price": 100.88
-      },
-      {
-        "timestamp": 1798170300,
-        "price": 101.81
-      },
-      {
-        "timestamp": 1798171200,
-        "price": 102.81
-      },
-      {
-        "timestamp": 1798172100,
-        "price": 102.81
-      },
-      {
-        "timestamp": 1798173000,
-        "price": 106.42
-      },
-      {
-        "timestamp": 1798173900,
-        "price": 107.32
-      },
-      {
-        "timestamp": 1798174800,
-        "price": 103.6
-      },
-      {
-        "timestamp": 1798175700,
-        "price": 106.42
-      },
-      {
-        "timestamp": 1798176600,
-        "price": 107.78
-      },
-      {
-        "timestamp": 1798177500,
-        "price": 111.08
-      },
-      {
-        "timestamp": 1798178400,
-        "price": 108.56
-      },
-      {
-        "timestamp": 1798179300,
-        "price": 110.21
-      },
-      {
-        "timestamp": 1798180200,
-        "price": 115.01
-      },
-      {
-        "timestamp": 1798181100,
-        "price": 121.28
-      },
-      {
-        "timestamp": 1798182000,
-        "price": 121.0
-      },
-      {
-        "timestamp": 1798182900,
-        "price": 124.01
-      },
-      {
-        "timestamp": 1798183800,
-        "price": 127.47
-      },
-      {
-        "timestamp": 1798184700,
-        "price": 138.74
-      },
-      {
-        "timestamp": 1798185600,
-        "price": 128.86
-      },
-      {
-        "timestamp": 1798186500,
-        "price": 141.86
-      },
-      {
-        "timestamp": 1798187400,
-        "price": 138.21
-      },
-      {
-        "timestamp": 1798188300,
-        "price": 140.46
-      },
-      {
-        "timestamp": 1798189200,
-        "price": 145.2
-      },
-      {
-        "timestamp": 1798190100,
-        "price": 143.43
-      },
-      {
-        "timestamp": 1798191000,
-        "price": 144.06
-      },
-      {
-        "timestamp": 1798191900,
-        "price": 145.08
-      },
-      {
-        "timestamp": 1798192800,
-        "price": 148.79
-      },
-      {
-        "timestamp": 1798193700,
-        "price": 148.03
-      },
-      {
-        "timestamp": 1798194600,
-        "price": 147.53
-      },
-      {
-        "timestamp": 1798195500,
-        "price": 143.85
-      },
-      {
-        "timestamp": 1798196400,
-        "price": 150.17
-      },
-      {
-        "timestamp": 1798197300,
-        "price": 146.89
-      },
-      {
-        "timestamp": 1798198200,
-        "price": 150.18
-      },
-      {
-        "timestamp": 1798199100,
-        "price": 145.78
-      },
-      {
-        "timestamp": 1798200000,
-        "price": 147.91
-      },
-      {
-        "timestamp": 1798200900,
-        "price": 144.32
-      },
-      {
-        "timestamp": 1798201800,
-        "price": 147.61
-      },
-      {
-        "timestamp": 1798202700,
-        "price": 143.41
-      },
-      {
-        "timestamp": 1798203600,
-        "price": 146.91
-      },
-      {
-        "timestamp": 1798204500,
-        "price": 147.99
-      },
-      {
-        "timestamp": 1798205400,
-        "price": 146.96
-      },
-      {
-        "timestamp": 1798206300,
-        "price": 149.26
-      },
-      {
-        "timestamp": 1798207200,
-        "price": 146.7
-      },
-      {
-        "timestamp": 1798208100,
-        "price": 148.09
-      },
-      {
-        "timestamp": 1798209000,
-        "price": 147.39
-      },
-      {
-        "timestamp": 1798209900,
-        "price": 147.17
-      },
-      {
-        "timestamp": 1798210800,
-        "price": 132.25
-      },
-      {
-        "timestamp": 1798211700,
-        "price": 139.34
-      },
-      {
-        "timestamp": 1798212600,
-        "price": 156.67
-      },
-      {
-        "timestamp": 1798213500,
-        "price": 144.94
-      },
-      {
-        "timestamp": 1798214400,
-        "price": 155.7
-      },
-      {
-        "timestamp": 1798215300,
-        "price": 151.81
-      },
-      {
-        "timestamp": 1798216200,
-        "price": 144.56
-      },
-      {
-        "timestamp": 1798217100,
-        "price": 134.9
-      },
-      {
-        "timestamp": 1798218000,
-        "price": 142.93
-      },
-      {
-        "timestamp": 1798218900,
-        "price": 126.03
-      },
-      {
-        "timestamp": 1798219800,
-        "price": 115.69
-      },
-      {
-        "timestamp": 1798220700,
-        "price": 112.28
-      },
-      {
-        "timestamp": 1798221600,
-        "price": 147.4
-      },
-      {
-        "timestamp": 1798222500,
-        "price": 141.14
-      },
-      {
-        "timestamp": 1798223400,
-        "price": 143.95
-      },
-      {
-        "timestamp": 1798224300,
-        "price": 136.55
-      },
-      {
-        "timestamp": 1798225200,
-        "price": 148.09
-      },
-      {
-        "timestamp": 1798226100,
-        "price": 150.77
-      },
-      {
-        "timestamp": 1798227000,
-        "price": 147.79
-      },
-      {
-        "timestamp": 1798227900,
-        "price": 134.9
-      },
-      {
-        "timestamp": 1798228800,
-        "price": 117.59
-      },
-      {
-        "timestamp": 1798229700,
-        "price": 113.2
-      },
-      {
-        "timestamp": 1798230600,
-        "price": 113.19
-      },
-      {
-        "timestamp": 1798231500,
-        "price": 107.43
-      },
-      {
-        "timestamp": 1798232400,
-        "price": 113.19
-      },
-      {
-        "timestamp": 1798233300,
-        "price": 100.0
-      },
-      {
-        "timestamp": 1798234200,
-        "price": 99.01
-      },
-      {
-        "timestamp": 1798235100,
-        "price": 77.02
-      },
       {
         "timestamp": 1798236000,
         "price": 97.0
@@ -1153,6 +769,390 @@
       {
         "timestamp": 1798407900,
         "price": 5.98
+      },
+      {
+        "timestamp": 1798408800,
+        "price": 5.98
+      },
+      {
+        "timestamp": 1798409700,
+        "price": 5.98
+      },
+      {
+        "timestamp": 1798410600,
+        "price": 5.99
+      },
+      {
+        "timestamp": 1798411500,
+        "price": 5.98
+      },
+      {
+        "timestamp": 1798412400,
+        "price": 3.4
+      },
+      {
+        "timestamp": 1798413300,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798414200,
+        "price": 4.67
+      },
+      {
+        "timestamp": 1798415100,
+        "price": 4.03
+      },
+      {
+        "timestamp": 1798416000,
+        "price": 5.37
+      },
+      {
+        "timestamp": 1798416900,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798417800,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798418700,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798419600,
+        "price": 4.69
+      },
+      {
+        "timestamp": 1798420500,
+        "price": 4.68
+      },
+      {
+        "timestamp": 1798421400,
+        "price": 4.27
+      },
+      {
+        "timestamp": 1798422300,
+        "price": 4.22
+      },
+      {
+        "timestamp": 1798423200,
+        "price": 4.96
+      },
+      {
+        "timestamp": 1798424100,
+        "price": 4.45
+      },
+      {
+        "timestamp": 1798425000,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798425900,
+        "price": 4.99
+      },
+      {
+        "timestamp": 1798426800,
+        "price": 4.48
+      },
+      {
+        "timestamp": 1798427700,
+        "price": 4.68
+      },
+      {
+        "timestamp": 1798428600,
+        "price": 4.99
+      },
+      {
+        "timestamp": 1798429500,
+        "price": 5.54
+      },
+      {
+        "timestamp": 1798430400,
+        "price": 4.9
+      },
+      {
+        "timestamp": 1798431300,
+        "price": 4.98
+      },
+      {
+        "timestamp": 1798432200,
+        "price": 6.91
+      },
+      {
+        "timestamp": 1798433100,
+        "price": 7.28
+      },
+      {
+        "timestamp": 1798434000,
+        "price": 5.28
+      },
+      {
+        "timestamp": 1798434900,
+        "price": 6.69
+      },
+      {
+        "timestamp": 1798435800,
+        "price": 9.98
+      },
+      {
+        "timestamp": 1798436700,
+        "price": 14.63
+      },
+      {
+        "timestamp": 1798437600,
+        "price": 9.98
+      },
+      {
+        "timestamp": 1798438500,
+        "price": 11.0
+      },
+      {
+        "timestamp": 1798439400,
+        "price": 18.74
+      },
+      {
+        "timestamp": 1798440300,
+        "price": 20.73
+      },
+      {
+        "timestamp": 1798441200,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798442100,
+        "price": 26.93
+      },
+      {
+        "timestamp": 1798443000,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798443900,
+        "price": 26.79
+      },
+      {
+        "timestamp": 1798444800,
+        "price": 28.72
+      },
+      {
+        "timestamp": 1798445700,
+        "price": 26.92
+      },
+      {
+        "timestamp": 1798446600,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798447500,
+        "price": 26.79
+      },
+      {
+        "timestamp": 1798448400,
+        "price": 29.35
+      },
+      {
+        "timestamp": 1798449300,
+        "price": 22.61
+      },
+      {
+        "timestamp": 1798450200,
+        "price": 24.98
+      },
+      {
+        "timestamp": 1798451100,
+        "price": 24.62
+      },
+      {
+        "timestamp": 1798452000,
+        "price": 19.74
+      },
+      {
+        "timestamp": 1798452900,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798453800,
+        "price": 25.41
+      },
+      {
+        "timestamp": 1798454700,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798455600,
+        "price": 22.8
+      },
+      {
+        "timestamp": 1798456500,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798457400,
+        "price": 25.77
+      },
+      {
+        "timestamp": 1798458300,
+        "price": 27.72
+      },
+      {
+        "timestamp": 1798459200,
+        "price": 22.48
+      },
+      {
+        "timestamp": 1798460100,
+        "price": 22.78
+      },
+      {
+        "timestamp": 1798461000,
+        "price": 25.67
+      },
+      {
+        "timestamp": 1798461900,
+        "price": 25.48
+      },
+      {
+        "timestamp": 1798462800,
+        "price": 22.2
+      },
+      {
+        "timestamp": 1798463700,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798464600,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798465500,
+        "price": 37.2
+      },
+      {
+        "timestamp": 1798466400,
+        "price": 26.19
+      },
+      {
+        "timestamp": 1798467300,
+        "price": 30.0
+      },
+      {
+        "timestamp": 1798468200,
+        "price": 32.26
+      },
+      {
+        "timestamp": 1798469100,
+        "price": 34.31
+      },
+      {
+        "timestamp": 1798470000,
+        "price": 30.34
+      },
+      {
+        "timestamp": 1798470900,
+        "price": 30.0
+      },
+      {
+        "timestamp": 1798471800,
+        "price": 31.06
+      },
+      {
+        "timestamp": 1798472700,
+        "price": 31.06
+      },
+      {
+        "timestamp": 1798473600,
+        "price": 31.03
+      },
+      {
+        "timestamp": 1798474500,
+        "price": 30.0
+      },
+      {
+        "timestamp": 1798475400,
+        "price": 30.0
+      },
+      {
+        "timestamp": 1798476300,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798477200,
+        "price": 33.48
+      },
+      {
+        "timestamp": 1798478100,
+        "price": 31.05
+      },
+      {
+        "timestamp": 1798479000,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798479900,
+        "price": 26.12
+      },
+      {
+        "timestamp": 1798480800,
+        "price": 29.99
+      },
+      {
+        "timestamp": 1798481700,
+        "price": 29.12
+      },
+      {
+        "timestamp": 1798482600,
+        "price": 26.29
+      },
+      {
+        "timestamp": 1798483500,
+        "price": 23.74
+      },
+      {
+        "timestamp": 1798484400,
+        "price": 30.0
+      },
+      {
+        "timestamp": 1798485300,
+        "price": 26.26
+      },
+      {
+        "timestamp": 1798486200,
+        "price": 24.67
+      },
+      {
+        "timestamp": 1798487100,
+        "price": 20.0
+      },
+      {
+        "timestamp": 1798488000,
+        "price": 28.74
+      },
+      {
+        "timestamp": 1798488900,
+        "price": 28.02
+      },
+      {
+        "timestamp": 1798489800,
+        "price": 24.78
+      },
+      {
+        "timestamp": 1798490700,
+        "price": 20.99
+      },
+      {
+        "timestamp": 1798491600,
+        "price": 30.58
+      },
+      {
+        "timestamp": 1798492500,
+        "price": 24.99
+      },
+      {
+        "timestamp": 1798493400,
+        "price": 20.87
+      },
+      {
+        "timestamp": 1798494300,
+        "price": 18.88
       }
     ]
   }
